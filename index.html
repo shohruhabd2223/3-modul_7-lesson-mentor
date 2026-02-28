@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Guide - 7-dars: Router</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .border-pdp-cyan { border-color: #00D1D1; }
+
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 209, 209, 0.1); }
+        .timeline-container { position: relative; padding-left: 2rem; }
+        .timeline-line { position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #00D1D1 0%, #1E293B 100%); }
+
+        .step-card { background: #1E293B; border: 1px solid #334155; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { border-color: #00D1D1; box-shadow: 0 0 20px rgba(0, 209, 209, 0.05); transform: translateY(-2px); }
+        .step-dot { position: absolute; left: -2.4rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%; background: #0F172A; border: 3px solid #00D1D1; z-index: 10; }
+
+        .code-block { background: #000; border-radius: 8px; padding: 1rem; font-family: 'Fira Code', monospace; font-size: 0.85rem; position: relative; border: 1px solid #334155; }
+        .copy-btn { position: absolute; top: 8px; right: 8px; color: #4b5563; cursor: pointer; transition: 0.2s; }
+        .copy-btn:hover { color: #00D1D1; }
+
+        /* Syntax Highlighting */
+        .c-kw { color: #c678dd; } .c-fn { color: #61afef; } .c-st { color: #98c379; }
+        .c-vr { color: #e06c75; } .c-cm { color: #5c6370; } .c-nu { color: #d19a66; }
+
+        .pdp-badge { background: rgba(0, 209, 209, 0.1); color: #00D1D1; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; border: 1px solid rgba(0, 209, 209, 0.2); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <nav class="glass-nav fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-pdp-cyan flex items-center justify-center text-slate-900">
+                <i class="fas fa-book-reader"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white text-sm md:text-base leading-none">Student<span class="pdp-cyan">Guide</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">7-dars: Router va Tartib</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="hidden md:flex flex-col text-right leading-none mr-2">
+                <span class="text-white font-black text-lg tracking-tighter">PDP</span>
+                <span class="pdp-cyan font-bold text-[10px] uppercase tracking-tighter">Junior</span>
+            </div>
+            <div class="w-10 h-10 bg-pdp-cyan rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(0,209,209,0.3)]">
+                <div class="w-6 h-3 bg-slate-900 rounded-full flex items-center justify-center gap-1">
+                    <span class="pdp-cyan text-[8px] font-bold">&gt;_</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+
+        <!-- Objective Section -->
+        <section class="mb-12 bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-2xl border border-pdp-cyan/20">
+            <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fas fa-star pdp-cyan"></i> Bugun nimalarni o'rganamiz?
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-400">
+                <div class="flex gap-3"><i class="fas fa-check pdp-cyan"></i> <span>Kodni modullarga (papkalar) ajratish.</span></div>
+                <div class="flex gap-3"><i class="fas fa-check pdp-cyan"></i> <span>Routerni yaratish va dispatcherga ulash.</span></div>
+                <div class="flex gap-3"><i class="fas fa-check pdp-cyan"></i> <span>__init__.py orqali routerlarni jamlash.</span></div>
+                <div class="flex gap-3"><i class="fas fa-check pdp-cyan"></i> <span>drop_pending_updates muammosini hal qilish.</span></div>
+            </div>
+        </section>
+
+        <!-- Timeline Path -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- STEP 1 -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="pdp-badge">00:00 - 00:10</span>
+                        <i class="fas fa-tasks text-blue-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">1. Uyga vazifani tekshirish</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        O'tgan darsdagi <b>Media Bot</b> vazifangizni do'stlaringiz bilan solishtiring. Rasmlar va videolar <code>FSInputFile</code> orqali to'g'ri yuborilyaptimi?
+                    </p>
+                    <div class="bg-blue-500/5 border-l-4 border-blue-500 p-3 text-xs italic text-blue-200">
+                        Eslatma: Tarjimon botda faqat bitta tilni tarjima qilish emas, balki xatolar bilan ishlashga ham e'tibor bering.
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 rounded-2xl border-l-4 border-pdp-cyan">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="pdp-badge bg-pdp-cyan/10 text-pdp-cyan">00:10 - 00:50</span>
+                        <i class="fas fa-project-diagram pdp-cyan"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">2. Router va Loyiha Strukturasi</h3>
+                    <p class="text-sm text-gray-400 mb-6">
+                        Botimiz kodi kattalashgani sari uni bitta faylda saqlash qiyinlashadi. <b>Router</b> yordamida biz kodni papkalarga ajratamiz:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-black/40 p-3 rounded-lg border border-slate-700">
+                            <h4 class="text-xs font-bold text-yellow-500 mb-2 font-mono">/handler</h4>
+                            <p class="text-[10px] text-gray-500 italic">Barcha buyruqlar (start, help) shu yerda bo'ladi.</p>
+                        </div>
+                        <div class="bg-black/40 p-3 rounded-lg border border-slate-700">
+                            <h4 class="text-xs font-bold text-blue-400 mb-2 font-mono">/keyboard</h4>
+                            <p class="text-[10px] text-gray-500 italic">Tugmalar uchun alohida fayllar.</p>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></div>
+                        <pre>
+<span class="c-kw">from</span> aiogram <span class="c-kw">import</span> Router
+<span class="c-vr">router</span> <span class="c-op">=</span> <span class="c-fn">Router</span>() <span class="c-cm"># Dispatcher o'rniga</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BREAK -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-orange-400"></div>
+                <div class="bg-orange-500/5 border border-orange-500/20 p-4 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-coffee text-orange-400"></i>
+                        <span class="text-sm font-bold text-orange-200 uppercase">Tanaffus</span>
+                    </div>
+                    <span class="text-[10px] text-orange-400 font-bold tracking-widest">5 DAQIQA</span>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="pdp-badge">00:55 - 01:30</span>
+                        <i class="fas fa-code-branch text-green-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">3. Routerlarni Jamlash va Muammolar</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Har bir fayldagi routerni <code>handler/__init__.py</code> da bitta umumiy routerga yig'amiz. Keyin uni <b>main.py</b> dagi <code>dp</code> ga ulaymiz.
+                    </p>
+
+                    <div class="code-block mb-4">
+                        <div class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></div>
+                        <pre>
+<span class="c-cm"># main.py ichida</span>
+<span class="c-kw">await</span> <span class="c-vr">bot</span>.<span class="c-fn">delete_webhook</span>(<span class="c-vr">drop_pending_updates</span><span class="c-op">=</span><span class="c-kw">True</span>)
+<span class="c-vr">dp</span>.<span class="c-fn">include_router</span>(<span class="c-vr">main_router</span>)</pre>
+                    </div>
+
+                    <div class="p-4 bg-red-500/10 rounded-xl border border-red-500/20">
+                        <h4 class="text-xs font-bold text-red-400 mb-1 tracking-tighter uppercase"><i class="fas fa-bug"></i> Muhim muammo:</h4>
+                        <p class="text-[11px] text-gray-400">Bot o'chiq turganda kelgan xabarlar u yonganda birdaniga chiqib ketmasligi uchun <b>drop_pending_updates=True</b> dan foydalanishni unutmang!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-pink-500"></div>
+                <div class="step-card p-6 rounded-2xl border-t-4 border-pink-500">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="pdp-badge bg-pink-500/10 text-pink-400">UYGA VAZIFA</span>
+                        <i class="fas fa-home text-pink-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-4">4. Havas Bot Loyihasi</h3>
+
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700 w-full md:w-1/2">
+                            <div class="flex items-center gap-3 mb-3">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq_F0hI5t8x59_WzB_U8D9A8j3hB_B9L_S9w&s" class="w-10 h-10 rounded-lg object-contain bg-white p-1">
+                                <span class="text-xs font-bold text-white">@HAVAS_Jbot</span>
+                            </div>
+                            <p class="text-[11px] text-gray-500 leading-relaxed italic">"Havas botining qolgan qismlarini Router orqali yakunlab kelish. Har bir bo'lim (О нас, Контакты) uchun alohida router fayli oching."</p>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-3">
+                            <div class="flex items-center gap-3 text-xs"><i class="fas fa-check-square text-green-500"></i> <span>Strukturani to'g'ri tashkil qilish</span></div>
+                            <div class="flex items-center gap-3 text-xs"><i class="fas fa-check-square text-green-500"></i> <span>Barcha routerlarni main.py ga ulash</span></div>
+                            <div class="flex items-center gap-3 text-xs"><i class="fas fa-check-square text-green-500"></i> <span>Github-ga yuklash</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Help -->
+        <section class="mt-12 text-center p-8 bg-slate-900/50 rounded-3xl border border-slate-800">
+            <h3 class="text-lg font-bold text-white mb-2 tracking-tighter uppercase">Savollar bormi?</h3>
+            <p class="text-sm text-gray-500 mb-6 italic">Agar kodingizda xatolik bo'lsa yoki routerlar ulanmasa, guruhga skrinshot tashlang!</p>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="pdp-cyan hover:text-white transition-colors"><i class="fab fa-telegram text-2xl"></i></a>
+                <a href="#" class="pdp-cyan hover:text-white transition-colors"><i class="fab fa-github text-2xl"></i></a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-10 text-center text-gray-600 text-[10px]">
+        &copy; 2026 PDP JUNIOR | STUDENT SUCCESS TEAM
+    </footer>
+
+    <script>
+        function copyCode(btn) {
+            const pre = btn.nextElementSibling;
+            const text = pre.innerText;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const icon = btn.querySelector('i');
+            icon.className = 'fas fa-check pdp-cyan';
+            setTimeout(() => { icon.className = 'fas fa-copy'; }, 2000);
+        }
+    </script>
+</body>
+</html>
